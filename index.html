@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots</title>
+<meta name="description" content="AtomHarness is an agentic robot organized around atomic actions instead of per-step LLM calls.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%232554d6' stroke-width='3'%3E%3Cellipse cx='24' cy='24' rx='20' ry='8'/%3E%3Cellipse cx='24' cy='24' rx='20' ry='8' transform='rotate(60 24 24)'/%3E%3Cellipse cx='24' cy='24' rx='20' ry='8' transform='rotate(120 24 24)'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='4.5' fill='%232554d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/></g><circle cx="24" cy="24" r="4" fill="currentColor"/></svg><span>AtomHarness</span></a>
+    <nav aria-label="Sections">
+      <a href="#episodes">In action</a>
+      <a href="#results">Results</a>
+      <a href="#method">How it works</a>
+      <a href="#abstract">Abstract</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke-width="1.6"><ellipse cx="200" cy="200" rx="185" ry="70" stroke="#2554d6"/><ellipse cx="200" cy="200" rx="185" ry="70" stroke="#7c3aed" transform="rotate(60 200 200)"/><ellipse cx="200" cy="200" rx="185" ry="70" stroke="#d97706" transform="rotate(120 200 200)"/></g><circle cx="200" cy="200" r="15" fill="#2554d6"/><circle cx="385" cy="200" r="8" fill="#2554d6"/><circle cx="107" cy="40" r="8" fill="#7c3aed"/><circle cx="107" cy="360" r="8" fill="#d97706"/></svg>
+  <div class="wrap hero-inner">
+    <h1><span class="grad">AtomHarness</span><span class="h1-sub">Atomic-Level Harnessing for Efficient Agentic Robots</span></h1>
+    <p class="authors signed"><span class="au">Wenrui Bao<sup>1</sup></span>, <span class="au">Anh Dao<sup>1</sup></span>, <span class="au">Chetan Choudhary<sup>1</sup></span>, <span class="au">Huanrui Yang<sup>2</sup></span>, <span class="au">Di Wu<sup>1</sup></span>, <span class="au">Yuzhang Shang<sup>1</sup></span></p>
+    <p class="affils"><span><sup>1</sup>University of Central Florida</span>, <span><sup>2</sup>University of Arizona</span></p>
+    <p class="lead">Agentic robots are robust, but they call an LLM at every step. AtomHarness splits a task into atomic actions and calls the LLM only to plan the task and to recover from&nbsp;failures.</p>
+    <div class="buttons">
+      <span class="btn disabled" title="arXiv link coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>Paper <small>soon</small></span>
+      <a class="btn" href="https://github.com/BWR-hhh/AtomHarness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg>Code</a>
+      <a class="btn ghost" href="#results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>See the results</a>
+      <a class="btn ghost" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H10l-5 4z"/></svg>BibTeX</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><div class="stat-num">92.0<span>%</span></div><div class="stat-label">success on LIBERO-PRO</div><div class="pill p-blue">+48.0 points over frozen &pi;<sub>0.5</sub></div></div>
+      <div class="stat reveal"><div class="stat-num">62.6<span>%</span></div><div class="stat-label">success on RoboTwin 2.0</div><div class="pill p-blue">+15.8 points over frozen &pi;<sub>0.5</sub></div></div>
+      <div class="stat reveal"><div class="stat-num">3.4</div><div class="stat-label">LLM calls per episode</div><div class="pill p-purple">7&times; fewer than Harness VLA</div></div>
+      <div class="stat reveal"><div class="stat-num">27.1<span>k</span></div><div class="stat-label">input tokens per episode</div><div class="pill p-purple">80&times; fewer than Harness VLA</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap teaser">
+  <figure class="fig reveal">
+    <a class="frame" href="assets/fig1_teaser.png"><img src="assets/fig1_teaser.png" width="2000" height="916" alt="Left: an episode that the frozen VLA alone fails and AtomHarness solves. Right: success rate and LLM cost per episode on LIBERO-PRO against ChunkAct, Harness VLA and ORA."></a>
+    <figcaption>AtomHarness keeps the robustness of agentic robots at a fraction of their LLM cost. Left: on a LIBERO-PRO episode that the frozen VLA alone fails, AtomHarness succeeds by assigning each atom to the harness (blue) or to the VLA (orange) and verifying the goal (green). Right: on LIBERO-PRO, AtomHarness reaches a success rate comparable to the best agentic system with 7&times; fewer LLM calls and 80&times; fewer input tokens.</figcaption>
+  </figure>
+</section>
+
+<section id="episodes" class="band">
+  <div class="wrap">
+    <p class="kicker">In action</p>
+    <h2>Episodes the VLA alone fails, solved atom by atom</h2>
+    <p class="section-lead">Same scene, same frozen VLA. Left: the VLA alone. Right: the VLA inside AtomHarness.</p>
+    <div class="vgrid"><article class="vcard  reveal"><div class="vhead"><span class="vbench">LIBERO-PRO</span><span class="vquote">&ldquo;put the wine bottle in the bowl&rdquo;</span></div><div class="vmedia"><div class="vlabels" style="--gap:1.54%"><span class="vl bad">Frozen VLA alone <b>fails</b></span><span class="vl good">AtomHarness <b>succeeds</b></span></div><video class="clip" muted loop playsinline autoplay preload="metadata" width="1040" height="512" poster="assets/ep_wine.jpg"><source src="assets/ep_wine.mp4" type="video/mp4"></video></div><p class="vnote">Each atom is assigned to the harness or to the VLA, and the goal is verified at the end.</p></article><article class="vcard  reveal"><div class="vhead"><span class="vbench">LIBERO-PRO</span><span class="vquote">&ldquo;put the black bowl in the bottom drawer of the cabinet and close it&rdquo;</span></div><div class="vmedia"><div class="vlabels" style="--gap:1.54%"><span class="vl bad">Frozen VLA alone <b>fails</b></span><span class="vl good">AtomHarness <b>succeeds</b></span></div><video class="clip" muted loop playsinline autoplay preload="metadata" width="1040" height="512" poster="assets/ep_bowl.jpg"><source src="assets/ep_bowl.mp4" type="video/mp4"></video></div><p class="vnote">The harness moves to the bowl and the VLA grasps it. No option is left for placing it in the drawer, so the LLM agent places it, and the harness pushes the drawer closed.</p></article><article class="vcard wide reveal"><div class="vhead"><span class="vbench">RoboTwin 2.0</span><span class="vquote">&ldquo;&hellip;stack green block on red block, blue block on green block&rdquo;</span></div><div class="vmedia"><div class="vlabels" style="--gap:1.23%"><span class="vl bad">Frozen VLA alone <b>fails</b></span><span class="vl good">AtomHarness <b>succeeds</b></span></div><video class="clip" muted loop playsinline autoplay preload="metadata" width="1296" height="480" poster="assets/ep_rt.jpg"><source src="assets/ep_rt.mp4" type="video/mp4"></video></div><p class="vnote">The whole chain is scripted, with no VLA or agent call.</p></article></div>
+    <p class="vfoot">Clips are sped up, by a different factor on each side. The side that ends first holds its last frame.</p>
+
+    <h3 class="subhead">Who executes each atom</h3>
+    <div class="legend" aria-label="Legend">
+      <span class="chip k-blue">scripted harness</span><span class="chip k-orange">frozen VLA</span><span class="chip k-purple">LLM agent</span><span class="chip k-green">goal verified</span>
+    </div>
+    <figure class="fig reveal">
+      <a class="frame" href="assets/fig3_qualitative.png"><img src="assets/fig3_qualitative.png" width="2000" height="1183" alt="Three evaluation episodes, each shown as a chain of frames whose border color marks the executor of the atom." loading="lazy"></a>
+      <figcaption>Episodes as chains of atoms. The border color of a frame shows who executes the atom.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="results" class="wrap">
+  <p class="kicker">Results</p>
+  <h2>Higher success at a fraction of the LLM cost</h2>
+  <p class="section-lead">Evaluated on LIBERO-PRO with one arm and on domain-randomized RoboTwin 2.0 with two arms, with public &pi;<sub>0.5</sub> checkpoints that are never fine-tuned.</p>
+
+  <div class="duo">
+    <div class="block reveal">
+      <h3>LLM cost per episode</h3>
+      <div class="ratios">
+        <div class="ratio"><b>7.1&times;</b><span>fewer LLM calls</span></div>
+        <div class="ratio"><b>81&times;</b><span>fewer input tokens</span></div>
+        <div class="ratio"><b>17&times;</b><span>fewer output tokens</span></div>
+        <p>than Harness VLA on LIBERO-PRO</p>
+      </div>
+      <p><span class="sys">AtomHarness</span> makes 3.4 LLM calls and reads 27.1k input tokens per LIBERO-PRO episode. The cost is low because the planner is called only at the start of an episode and the agent only after a failed atom.</p>
+    </div>
+    <div class="block reveal">
+      <h3>Time per episode</h3>
+      <div class="timecard"><div class="tbar ours"><div class="tbar-head"><span class="tbar-name">AtomHarness</span><span class="tbar-val">82 s</span></div><div class="tbar-track"><span class="tbar-fill" style="width:15.500945179584122%"></span></div><div class="tbar-sub">whole episode, mean on one GPU</div></div><div class="tbar "><div class="tbar-head"><span class="tbar-name">Harness VLA</span><span class="tbar-val">344 s</span></div><div class="tbar-track"><span class="tbar-fill" style="width:65.02835538752363%"></span></div><div class="tbar-sub">planner duration, as reported by Zhang et al. (2026)</div></div><div class="tbar "><div class="tbar-head"><span class="tbar-name">Harness VLA, high reasoning effort</span><span class="tbar-val">529 s</span></div><div class="tbar-track"><span class="tbar-fill" style="width:100.0%"></span></div><div class="tbar-sub">planner duration, as reported by Zhang et al. (2026)</div></div></div>
+      <p class="tnote tspace">On LIBERO-PRO. The <span class="sys">AtomHarness</span> median is 57&nbsp;s, of which the LLM takes 22.3&nbsp;s on average.</p>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>Success rate</h3>
+    <p>With the same frozen VLA and no task memory. On LIBERO-PRO, <span class="sys">AtomHarness</span> is level with Harness VLA (92.6%), the strongest prior system.</p>
+    <div class="bars-grid"><div class="bars"><h4>LIBERO-PRO</h4>
+<div class="bar-row "><span class="bar-name">Frozen VLA alone</span><span class="bar-track"><span class="bar-fill" style="width:44.0%"></span></span><span class="bar-val">44.0%</span></div>
+<div class="bar-row ours"><span class="bar-name">AtomHarness</span><span class="bar-track"><span class="bar-fill" style="width:92.0%"></span></span><span class="bar-val">92.0%</span></div>
+</div><div class="bars"><h4>RoboTwin 2.0</h4>
+<div class="bar-row "><span class="bar-name">Frozen VLA alone</span><span class="bar-track"><span class="bar-fill" style="width:46.8%"></span></span><span class="bar-val">46.8%</span></div>
+<div class="bar-row ours"><span class="bar-name">AtomHarness</span><span class="bar-track"><span class="bar-fill" style="width:62.6%"></span></span><span class="bar-val">62.6%</span></div>
+</div></div>
+  </div>
+</section>
+
+<section id="method" class="band"><div class="wrap">
+  <p class="kicker">How it works</p>
+  <h2>Four stages, two of them with an LLM</h2>
+  <ol class="steps">
+    <li class="step t-teal reveal"><span class="step-n">1</span><h3>Scan</h3><p>Perception turns the scene into instances with measured geometry, without an LLM call.</p><span class="tag">no LLM</span></li>
+    <li class="step t-purple reveal"><span class="step-n">2</span><h3>Plan</h3><p>An LLM states the goal as predicates over these instances.</p><span class="tag">LLM, at the start</span></li>
+    <li class="step t-teal reveal"><span class="step-n">3</span><h3>Execute</h3><p>Geometry builds a chain of atoms. Each atom is run by the scripted harness or the frozen VLA and is checked when it ends.</p><span class="tag">no LLM while checks pass</span></li>
+    <li class="step t-purple reveal"><span class="step-n">4</span><h3>Recover</h3><p>Only when a check fails does an LLM agent repair the atom and return a verified state.</p><span class="tag">LLM, only on failure</span></li>
+  </ol>
+  <figure class="fig reveal">
+    <a class="frame" href="assets/fig2_overview.png"><img src="assets/fig2_overview.png" width="2000" height="939" alt="Overview of AtomHarness with the four stages Scan, Plan, Execute and Recover." loading="lazy"></a>
+    <figcaption>Overview of AtomHarness. The LLM is called at two points only.</figcaption>
+  </figure>
+</div></section>
+
+<section id="abstract" class="wrap">
+  <div class="abstract reveal">
+    <p class="kicker">Abstract</p>
+    <p>Agentic robots have rapidly gained traction in robot manipulation. An LLM agent perceives the scene through tools and controls the arm with analytic primitives, often with a frozen vision-language-action model (VLA) as one more primitive. Such systems are robust where end-to-end policies are not. However, this robustness comes from calling the LLM at every step, which makes them expensive and slow. <strong>We ask whether the LLM is actually needed at every step.</strong> To answer this, we split a task into <em>atomic actions</em> (atoms), short motions with one checkable effect. We find that executing an atom requires precise control rather than reasoning, and that analytic primitives and the VLA have different strengths across atom types. Based on this finding, we propose <span class="sys">AtomHarness</span>, an agentic robot organized around atoms instead of per-step LLM calls. An LLM planner translates the instruction into a task-level plan, each atom is executed by an analytic primitive or the frozen VLA according to their strengths, and an LLM agent is invoked only to recover from failures. Without task memory or fine-tuning, <span class="sys">AtomHarness</span> raises the success rate of a frozen &pi;<sub>0.5</sub> by 48.0 points on LIBERO-PRO and 15.8 points on RoboTwin 2.0, and matches Harness VLA on LIBERO-PRO with one seventh of the LLM calls and about 80 times fewer input tokens.</p>
+  </div>
+  <div id="bibtex" class="bibwrap">
+    <p class="kicker">Citation</p>
+    <div class="bib">
+      <button type="button" id="copy" class="btn small">Copy</button>
+      <pre id="bib">@misc{atomharness2026,
+  title  = {AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots},
+  author = {Wenrui Bao and Anh Dao and Chetan Choudhary and Huanrui Yang and Di Wu and Yuzhang Shang},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/></g><circle cx="24" cy="24" r="4" fill="currentColor"/></svg><span>AtomHarness</span></span>
+    <p>Contact: <a href="mailto:wenrui.bao@ucf.edu">wenrui.bao@ucf.edu</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    var t = document.getElementById('bib').textContent;
+    function done() { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1500); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done); }
+    else { var r = document.createRange(); r.selectNode(document.getElementById('bib')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); done(); }
+  });
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach(function (e) { e.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (e) { io.observe(e); });
+  }
+  var clips = document.querySelectorAll('video.clip');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) { clips.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }); }
+  else if ('IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () { e.target.controls = true; }); } else { e.target.pause(); } }); }, { threshold: 0.25 });
+    clips.forEach(function (v) { vo.observe(v); });
+  }
+  var links = document.querySelectorAll('.nav nav a'), map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (a) { a.classList.remove('on'); }); map[e.target.id].classList.add('on'); } }); }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

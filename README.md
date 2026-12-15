@@ -1,5 +1,7 @@
 # AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots
 
+[Paper (arXiv:2612.22959)](https://arxiv.org/abs/2612.22959) | [Project page](https://bwr-hhh.github.io/AtomHarness/)
+
 Implementation of AtomHarness. AtomHarness splits a manipulation task into atomic actions and assigns each atom to a
 scripted harness, a frozen VLA or an LLM agent.
 
@@ -176,6 +178,20 @@ of the simulator and of the run.
 ## RoboTwin 2.0
 
 Coming soon.
+
+## Citation
+
+```bibtex
+@misc{atomharness2026,
+  title  = {AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots},
+  author = {Wenrui Bao and Anh Dao and Chetan Choudhary and Huanrui Yang and Di Wu and Yuzhang Shang},
+  year   = {2026},
+  eprint = {2612.22959},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url    = {https://arxiv.org/abs/2612.22959}
+}
+```
 
 ## License
 

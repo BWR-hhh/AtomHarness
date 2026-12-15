@@ -1,0 +1,637 @@
+{
+ "labels": {
+  "close the bottom drawer": {
+   "kind": "fixture",
+   "modes": [
+    ""
+   ],
+   "obj_cls": null,
+   "part": "bottom_drawer",
+   "subs": [
+    "full",
+    "operate"
+   ],
+   "target_kind": "close_drawer",
+   "verb": "close"
+  },
+  "close the microwave": {
+   "kind": "fixture",
+   "modes": [
+    ""
+   ],
+   "obj_cls": null,
+   "part": "door",
+   "subs": [
+    "full",
+    "operate"
+   ],
+   "target_kind": "close_microwave",
+   "verb": "close"
+  },
+  "open the middle drawer": {
+   "kind": "fixture",
+   "modes": [
+    ""
+   ],
+   "obj_cls": null,
+   "part": "middle_drawer",
+   "subs": [
+    "full",
+    "operate"
+   ],
+   "target_kind": "open_drawer",
+   "verb": "open"
+  },
+  "open the top drawer": {
+   "kind": "fixture",
+   "modes": [
+    ""
+   ],
+   "obj_cls": null,
+   "part": "top_drawer",
+   "subs": [
+    "full",
+    "operate"
+   ],
+   "target_kind": "open_drawer",
+   "verb": "open"
+  },
+  "pick up the alphabet soup": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "alphabet_soup",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the bbq sauce": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "bbq_sauce",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the black bowl": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "akita_black_bowl",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the book": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "black_book",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the butter": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "butter",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the chocolate pudding": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "chocolate_pudding",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the cream cheese": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "cream_cheese",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the ketchup": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "ketchup",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the milk": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "milk",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the moka pot": {
+   "kind": "grasp",
+   "modes": [
+    "moka_t2",
+    "moka_t8"
+   ],
+   "obj_cls": "moka_pot",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the orange juice": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "orange_juice",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the salad dressing": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "salad_dressing",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the tomato sauce": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "tomato_sauce",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the white mug": {
+   "kind": "grasp",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "porcelain_mug",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the wine bottle": {
+   "kind": "grasp",
+   "modes": [
+    "bottle_rack",
+    "bottle_cabtop"
+   ],
+   "obj_cls": "wine_bottle",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "pick up the yellow and white mug": {
+   "kind": "grasp",
+   "modes": [
+    "mug_mw",
+    "mug_plate"
+   ],
+   "obj_cls": "white_yellow_mug",
+   "part": null,
+   "subs": [
+    "full"
+   ],
+   "target_kind": null,
+   "verb": "pick"
+  },
+  "push the plate to the front of the stove": {
+   "kind": "push",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "plate",
+   "part": null,
+   "subs": [
+    "full",
+    "operate"
+   ],
+   "target_kind": "on_table_zone",
+   "verb": "push",
+   "zone": "main_table_stove_front_region"
+  },
+  "put the alphabet soup in the basket": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "alphabet_soup",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_basket",
+   "verb": "put"
+  },
+  "put the bbq sauce in the basket": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "bbq_sauce",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_basket",
+   "verb": "put"
+  },
+  "put the black bowl in the bottom drawer": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "akita_black_bowl",
+   "part": "bottom_drawer",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_drawer",
+   "verb": "put"
+  },
+  "put the black bowl in the top drawer": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "akita_black_bowl",
+   "part": "top_drawer",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_drawer",
+   "verb": "put"
+  },
+  "put the black bowl on the plate": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "akita_black_bowl",
+   "part": null,
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "on_object",
+   "verb": "put"
+  },
+  "put the black bowl on the stove": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "akita_black_bowl",
+   "part": "burner",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "on_burner",
+   "verb": "put"
+  },
+  "put the black bowl on top of the cabinet": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "akita_black_bowl",
+   "part": "top",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "on_cabinet_top",
+   "verb": "put"
+  },
+  "put the book in the back compartment of the caddy": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "black_book",
+   "part": "back_compartment",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_caddy",
+   "verb": "put"
+  },
+  "put the butter in the basket": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "butter",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_basket",
+   "verb": "put"
+  },
+  "put the chocolate pudding in the basket": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "chocolate_pudding",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_basket",
+   "verb": "put"
+  },
+  "put the chocolate pudding to the right of the plate": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "chocolate_pudding",
+   "part": null,
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "on_table_zone",
+   "verb": "put",
+   "zone": "living_room_table_plate_right_region"
+  },
+  "put the cream cheese in the basket": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "cream_cheese",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_basket",
+   "verb": "put"
+  },
+  "put the cream cheese in the black bowl": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "cream_cheese",
+   "part": null,
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "on_object",
+   "verb": "put"
+  },
+  "put the ketchup in the basket": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "ketchup",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_basket",
+   "verb": "put"
+  },
+  "put the milk in the basket": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "milk",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_basket",
+   "verb": "put"
+  },
+  "put the moka pot on the stove": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "moka_pot",
+   "part": "burner",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "on_burner",
+   "verb": "put"
+  },
+  "put the orange juice in the basket": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "orange_juice",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_basket",
+   "verb": "put"
+  },
+  "put the salad dressing in the basket": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "salad_dressing",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_basket",
+   "verb": "put"
+  },
+  "put the tomato sauce in the basket": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "tomato_sauce",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_basket",
+   "verb": "put"
+  },
+  "put the white mug on the plate": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "porcelain_mug",
+   "part": null,
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "on_object",
+   "verb": "put"
+  },
+  "put the wine bottle on the rack": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "wine_bottle",
+   "part": "top",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "on_rack",
+   "verb": "put"
+  },
+  "put the wine bottle on top of the cabinet": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "wine_bottle",
+   "part": "top",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "on_cabinet_top",
+   "verb": "put"
+  },
+  "put the yellow and white mug in the microwave": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "white_yellow_mug",
+   "part": "interior",
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "in_microwave",
+   "verb": "put"
+  },
+  "put the yellow and white mug on the plate": {
+   "kind": "place",
+   "modes": [
+    ""
+   ],
+   "obj_cls": "white_yellow_mug",
+   "part": null,
+   "subs": [
+    "full",
+    "insert"
+   ],
+   "target_kind": "on_object",
+   "verb": "put"
+  },
+  "turn on the stove": {
+   "kind": "fixture",
+   "modes": [
+    ""
+   ],
+   "obj_cls": null,
+   "part": "knob",
+   "subs": [
+    "full",
+    "operate"
+   ],
+   "target_kind": "turn_on",
+   "verb": "turnon"
+  }
+ }
+}

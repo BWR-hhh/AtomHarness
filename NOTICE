@@ -1,0 +1,23 @@
+AtomHarness
+
+This repository is built on RPent, the code base of Harness VLA (https://github.com/RLinf/RPent),
+which is licensed under the Apache License, Version 2.0 (see LICENSE). Only the RPent files
+that the implementation uses are included.
+
+RPent files, unchanged:
+  rpent/__init__.py
+  rpent/robots/components/    all files
+  rpent/utils/                all files except __init__.py and config.py
+  robots/libero/env_client.py
+
+RPent files with our modifications (each carries a notice in its first line):
+  rpent/robots/__init__.py
+  rpent/utils/                __init__.py, config.py
+  robots/__init__.py
+  robots/libero/              __init__.py, env_server.py, robot_spec.py, tools.py
+
+Our own files:
+  robots/libero/atomharness/  the AtomHarness system (scan, planner, atoms, harness, checks, recovery, agent)
+  baselines/vla_alone.py      the VLA-alone baseline
+  tools/serve_gpu.py          service launcher
+  scripts/                    evaluation scripts

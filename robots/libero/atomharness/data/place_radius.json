@@ -1,0 +1,94 @@
+{
+ "pairs": {
+  "akita_black_bowl|plate": {
+   "p95": 0.0225,
+   "n": 434
+  },
+  "alphabet_soup|basket": {
+   "p95": 0.0339,
+   "n": 94
+  },
+  "bbq_sauce|basket": {
+   "p95": 0.0374,
+   "n": 36
+  },
+  "butter|basket": {
+   "p95": 0.0423,
+   "n": 51
+  },
+  "butter|cream_cheese": {
+   "p95": 0.0496,
+   "n": 21
+  },
+  "chocolate_pudding|basket": {
+   "p95": 0.0402,
+   "n": 48
+  },
+  "cream_cheese|akita_black_bowl": {
+   "p95": 0.0268,
+   "n": 36
+  },
+  "cream_cheese|alphabet_soup": {
+   "p95": 0.044,
+   "n": 28
+  },
+  "cream_cheese|basket": {
+   "p95": 0.0426,
+   "n": 85
+  },
+  "ketchup|basket": {
+   "p95": 0.0458,
+   "n": 35
+  },
+  "milk|basket": {
+   "p95": 0.0355,
+   "n": 22
+  },
+  "orange_juice|basket": {
+   "p95": 0.0439,
+   "n": 22
+  },
+  "porcelain_mug|plate": {
+   "p95": 0.0256,
+   "n": 74
+  },
+  "salad_dressing|basket": {
+   "p95": 0.0504,
+   "n": 38
+  },
+  "tomato_sauce|alphabet_soup": {
+   "p95": 0.065,
+   "n": 13
+  },
+  "tomato_sauce|basket": {
+   "p95": 0.0502,
+   "n": 44
+  },
+  "white_yellow_mug|plate": {
+   "p95": 0.0252,
+   "n": 34
+  }
+ },
+ "supports": {
+  "akita_black_bowl": {
+   "p95": 0.0268,
+   "n": 36
+  },
+  "alphabet_soup": {
+   "p95": 0.0574,
+   "n": 41
+  },
+  "basket": {
+   "p95": 0.0443,
+   "n": 475
+  },
+  "cream_cheese": {
+   "p95": 0.0496,
+   "n": 21
+  },
+  "plate": {
+   "p95": 0.0232,
+   "n": 542
+  }
+ }
+}

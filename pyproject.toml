@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atomharness-libero-pro"
+version = "0.1.0"
+description = "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots"
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.10,<3.13"
+license = {file = "LICENSE"}
+dependencies = [
+    "numpy",
+    "scipy",
+    "imageio>=2.0",
+    "imageio-ffmpeg",
+    "pillow>=10",
+    "PyYAML>=6.0",
+    "openai",
+    "huggingface_hub>=0.24",
+    "omegaconf",
+]
+
+# The simulator, VLA and SAM 3 stacks are the ones of the base framework (RPent).
+[project.optional-dependencies]
+rlinf = [
+    "rpent-rlinf",
+]
+sam3 = [
+    "sam3 @ git+https://github.com/RLinf/sam3.git@main",
+    "einops>=0.8.0",
+    "pycocotools",
+    "torch",
+    "torchvision",
+]
+libero = [
+    "atomharness-libero-pro[rlinf,sam3]",
+    "rpent-openpi @ git+https://github.com/RLinf/openpi.git@rpent",
+    "rpent-libero @ git+https://github.com/RLinf/LIBERO.git@rpent",
+    # MuJoCo 3.4+ changes LIBERO settling (https://github.com/RLinf/RLinf/issues/1460).
+    "mujoco==3.3.0",
+]
+libero-pro = [
+    "atomharness-libero-pro[libero]",
+    "rpent-liberopro @ git+https://github.com/RLinf/LIBERO-PRO.git@rpent",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rpent*", "robots*"]
